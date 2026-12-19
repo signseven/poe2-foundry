@@ -1,6 +1,6 @@
 # PoB2 构筑 · P2F 0.2.1 本地扩展
 
-刷新 http://127.0.0.1:8765/ 后，在左侧选择「PoB2 构筑」。粘贴 poe.ninja 角色页 Path of Building 的完整代码，或在本机选择 / 拖入 TXT 或 XML。绿色 Build Planner 下载的 .build 仍在「忍者构筑」编辑。
+刷新 http://127.0.0.1:8767/ 后，在左侧选择「构筑中心」，粘贴或选择 PoB2 代码/XML。统一入口会自动识别并生成 BuildDocument v1，再打开 PoB2 面板编辑器。粘贴 poe.ninja 角色页 Path of Building 的完整代码，或在本机选择 / 拖入 TXT 或 XML。绿色 Build Planner 下载的 .build 仍在「忍者构筑」编辑。
 
 - 代码通过浏览器本地的 URL-safe Base64 和 zlib 解压，解析 UTF-8 PathOfBuilding2 XML。存档不会自动发往模型或站外。建议使用新版 Chrome/Edge。XML 上限 8 MiB，不支持分享网址、DTD 或外部实体。
 - 角色面板与全部属性读取导入时的 PlayerStat 快照，未提供的数据不估算。修改等级、装备、技能或配置后不会实时重算，请复制代码至 PoB2 再计算。主动效果序号不是宝石位置。详情保留英文原文，图鉴中文名与图标仅作参考。

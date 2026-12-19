@@ -2,6 +2,9 @@
 (() => {
   'use strict';
   const key='p2f_active_build_v1';
+  const listKey='p2f_build_documents_v1';
+  const activeKey='p2f_active_build_id_v1';
+  const makeId=()=>`build_${Date.now()}_${Math.random().toString(36).slice(2,8)}`;
   const text=n=>String(n?.textContent||'').trim();
   const attr=(n,k)=>n?.getAttribute(k)||'';
   function fromNinja(model, source='ninja-build') {
@@ -17,7 +20,14 @@
     return {schemaVersion:1,source,metadata:{name:'',author:'',sourceVersion:'PathOfBuilding2'},character:{classId:attr(build,'className'),ascendancyId:attr(build,'ascendClassName'),level:Number(attr(build,'level'))||null},passives:(attr(spec,'nodes')||'').split(',').filter(Boolean).map(id=>({id,source:'pob2'})),skills:groups,equipment:{items,slots},statsSnapshot:stats,config:{inputs:[...doc.querySelectorAll('Config Input')].map(n=>({name:attr(n,'name'),value:attr(n,'boolean')||attr(n,'number')||attr(n,'string')}))},languages:{canonical:'en',available:['en','zh-CN','zh-TW']}};
   }
   function fromPassive(data, source='passive-build') { return {schemaVersion:1,source,metadata:{name:'',author:'',sourceVersion:'poe2-foundry passive-build'},character:{classId:'',ascendancyId:data.ascendancy||'',level:null},passives:[...(data.passives||[]),...(data.ascendancy_passives||[])].map(id=>({id,source:'passive-build'})),skills:[],equipment:[],statsSnapshot:{},config:{},languages:{canonical:'en',available:['en','zh-CN','zh-TW']}}; }
-  function save(doc){localStorage.setItem(key,JSON.stringify(doc));return doc}
-  function load(){try{return JSON.parse(localStorage.getItem(key)||'null')}catch{return null}}
-  window.P2FBuildModel=Object.freeze({fromNinja,fromPob,fromPassive,save,load,key});
+  function normalize(doc){
+    const now=new Date().toISOString();
+    return {...doc,id:doc.id||makeId(),metadata:{...doc.metadata,updatedAt:now},languages:doc.languages||{canonical:'en',available:['en','zh-CN','zh-TW']}};
+  }
+  function list(){try{const raw=JSON.parse(localStorage.getItem(listKey)||'[]');return Array.isArray(raw)?raw:[]}catch{return []}}
+  function save(doc){const value=normalize(doc);const all=list().filter(x=>x.id!==value.id);all.unshift(value);localStorage.setItem(listKey,JSON.stringify(all.slice(0,30)));localStorage.setItem(activeKey,value.id);localStorage.setItem(key,JSON.stringify(value));return value}
+  function load(){try{const all=list(),id=localStorage.getItem(activeKey),value=all.find(x=>x.id===id)||all[0]||JSON.parse(localStorage.getItem(key)||'null');return value?normalize(value):null}catch{return null}}
+  function remove(id){const all=list().filter(x=>x.id!==id);localStorage.setItem(listKey,JSON.stringify(all));if(localStorage.getItem(activeKey)===id)localStorage.removeItem(activeKey);return all}
+  function activate(id){const value=list().find(x=>x.id===id);if(!value)return null;localStorage.setItem(activeKey,id);localStorage.setItem(key,JSON.stringify(value));return value}
+  window.P2FBuildModel=Object.freeze({fromNinja,fromPob,fromPassive,save,load,list,remove,activate,key,listKey,activeKey});
 })();
