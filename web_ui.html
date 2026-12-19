@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>P2F · PoE2 Foundry — 装备图鉴 & AI Agent</title>
 <link rel="stylesheet" href="/assets/ninja-editor.css">
+<script defer src="/assets/build-model.js"></script>
+<script defer src="/assets/build-center.js"></script>
 <script defer src="/assets/ninja-codec.js"></script>
 <script defer src="/assets/ninja-editor.js"></script>
 <link rel="stylesheet" href="/assets/pob-editor.css">
@@ -671,8 +673,9 @@
         <svg class="ic ic-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         <span id="new-conv-btn-text">新建对话</span>
       </button>
-      <button class="btn" data-ninja-open style="width:100%;margin-top:8px;padding:8px 12px" title="打开、编辑与另存 poe.ninja 的 .build 文件"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7Z M3 7l9 5 9-5M12 12v10"/></svg><span id="nj-entry-label">忍者加点</span> <span style="font:11px var(--font-mono);color:var(--gold)">.build</span></button>
-      <button class="btn" data-pob-open style="width:100%;margin-top:8px;padding:8px 12px;color:var(--gem-teal)" title="导入 PoB2 代码、TXT 或 XML，查看面板和装备"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span id="pj-entry-label">PoB2 装备与面板</span></button>
+      <button class="btn btn-gold-outline" data-build-center-open style="width:100%;margin-top:8px;padding:8px 12px" title="统一导入 .build / PoB2 / 天赋 JSON"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7Z M3 7l9 5 9-5M12 12v10"/></svg>构筑中心</button>
+      <button class="btn" data-ninja-open style="display:none;width:100%;margin-top:8px;padding:8px 12px" title="打开、编辑与另存 poe.ninja 的 .build 文件"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7Z M3 7l9 5 9-5M12 12v10"/></svg><span id="nj-entry-label">忍者加点</span> <span style="font:11px var(--font-mono);color:var(--gold)">.build</span></button>
+      <button class="btn" data-pob-open style="display:none;width:100%;margin-top:8px;padding:8px 12px;color:var(--gem-teal)" title="导入 PoB2 代码、TXT 或 XML，查看面板和装备"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span id="pj-entry-label">PoB2 装备与面板</span></button>
     </div>
     <div class="conv-list" id="conv-list"></div>
     <div class="conv-footer">

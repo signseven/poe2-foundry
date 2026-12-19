@@ -1,0 +1,21 @@
+(() => {
+'use strict';
+const codec=window.NinjaCodec,pob=window.PobCodec,model=window.P2FBuildModel;
+const dialog=document.createElement('dialog');dialog.id='build-center';dialog.className='nj';
+dialog.innerHTML=`<header class="nj-head"><div class="title"><small>P2F / BUILD WORKSPACE</small><h2>构筑中心</h2></div><button data-bc="close">✕</button></header><main class="nj-main"><section class="nj-box"><h3>统一导入</h3><p>自动识别：poe.ninja .build、PoB2 代码/XML、P2F 天赋 JSON。英文 ID 是同步主键，简中/繁中仅作为显示。</p><input id="bc-file" type="file" hidden accept=".build,.json,.txt,.xml,.pob,.pob2"><div class="flex"><button data-bc="file" class="strong">选择构筑文件</button><span class="fill"></span><button data-bc="pob">粘贴 PoB2 代码</button></div><textarea id="bc-code" class="raw" style="height:130px;margin-top:12px" placeholder="粘贴 eN… PoB2 代码，或 PathOfBuilding2 XML"></textarea><div class="flex"><button data-bc="parse">识别并打开</button><button data-bc="active">打开当前角色</button><span id="bc-status" class="fill"></span></div></section><section class="nj-box"><h3>当前统一角色</h3><pre id="bc-summary" class="mono">尚未导入构筑。</pre><div class="flex"><button data-bc="ninja">打开 .build 编辑器</button><button data-bc="pob2">打开 PoB2 面板</button><button data-bc="tree">同步天赋到原生规划器</button></div></section></main>`;
+document.body.append(dialog);
+const $=s=>dialog.querySelector(s),file=$('#bc-file'),code=$('#bc-code'),status=$('#bc-status'),summary=$('#bc-summary');
+function showStatus(text,error=false){status.textContent=text;status.classList.toggle('bad',error)}
+function summarize(doc){summary.textContent=JSON.stringify({schemaVersion:doc.schemaVersion,source:doc.source,name:doc.metadata.name,character:doc.character,passives:doc.passives.length,skills:doc.skills.length,equipment:doc.equipment?.items?.length||0,stats:Object.keys(doc.statsSnapshot||{}).length,languages:doc.languages},null,2)}
+function detect(text){const s=text.trimStart();if(s.startsWith('<PathOfBuilding2')||s.startsWith('<?xml'))return 'pob2';if(s.startsWith('{')){const x=JSON.parse(s);if(x.kind==='passive-build'||x.app==='poe2-foundry')return 'passive';if(Array.isArray(x.passives)&&Array.isArray(x.skills))return 'ninja'}if(/^[A-Za-z0-9+/_-]+={0,2}$/.test(text.replace(/\s/g,'')))return 'pob2';throw Error('无法识别格式')}
+async function openFile(f){if(!f)return;try{const text=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await f.arrayBuffer());await openText(text,f.name)}catch(e){showStatus(e.message,true)}}
+async function openText(text,name=''){const kind=detect(text);if(kind==='ninja'){const d=codec.read(new TextEncoder().encode(text));model.save(model.fromNinja(d.model));window.openNinjaBuild(new File([new TextEncoder().encode(text)],name||'build.build',{type:'application/json'}));}
+else if(kind==='passive'){const d=JSON.parse(text);model.save(model.fromPassive(d));document.getElementById('tree-import-file').click();}
+else {const p=await pob.decode(text);model.save(model.fromPob(new DOMParser().parseFromString(p.xml,'application/xml')));window.openPob2();}}
+function openActive(){const d=model.load();if(!d){showStatus('还没有当前角色',true);return}summarize(d);if(d.source==='ninja-build')window.openNinjaBuild();else if(d.source==='pob2')window.openPob2();else document.getElementById('tree-import-file').click()}
+function syncTree(){const d=model.load();if(!d||!d.passives.length){showStatus('当前角色没有天赋记录',true);return}window.dispatchEvent(new CustomEvent('p2f-build-sync',{detail:d}));showStatus('已发出天赋同步事件；编辑器会保留任务奖励、涂油和未匹配 ID。')}
+dialog.addEventListener('click',async e=>{const b=e.target.closest('[data-bc]');if(!b)return;try{const op=b.dataset.bc;if(op==='close')dialog.close();else if(op==='file')file.click();else if(op==='pob')code.focus();else if(op==='parse')await openText(code.value);else if(op==='active')openActive();else if(op==='ninja')window.openNinjaBuild();else if(op==='pob2')window.openPob2();else if(op==='tree')syncTree()}catch(err){showStatus(err.message,true)}});
+file.onchange=()=>{const f=file.files[0];file.value='';openFile(f)};
+document.addEventListener('click',e=>{if(e.target.closest('[data-build-center-open]')){const d=model.load();if(d)summarize(d);dialog.showModal()}});
+window.addEventListener('p2f-build-loaded',e=>{if(dialog.open)summarize(e.detail)});
+})();

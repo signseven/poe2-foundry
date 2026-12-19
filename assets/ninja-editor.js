@@ -77,7 +77,7 @@ async function openFile(file){
     await catalog();if(token!==revision)return;
     if(dirty()&&!confirm('当前修改还未导出，确定放弃并打开另一个文件？'))return;
     doc=candidate;model=doc.model;baseline=doc.baseline;filename=file.name;history=[];future=[];draft=null;selected=0;focusId='';camera=null;filter='';kind='';tab='overview';
-    render();tell(warnings()||'已读取全部字段 · 原文件不会被自动改写。');
+    render();window.dispatchEvent(new CustomEvent('p2f-build-loaded',{detail:window.P2FBuildModel.fromNinja(model)}));tell(warnings()||'已读取全部字段 · 原文件不会被自动改写。');
   }catch(e){tell('未打开文件：'+e.message,true)}
 }
 function applyDraft(){

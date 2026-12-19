@@ -45,7 +45,7 @@ async function load(source,name=''){
     }catch{index=null;gearIndex=null}}
     if(loadId!==id)return;
     if(changed()&&!confirm('打开另一份 PoB2 将替换当前编辑内容，继续？'))return status('已保留当前构筑。');
-    orig=parsed;xml=orig.xml;doc=codec.parse(xml);originName=name;undo=[];redo=[];draft=null;selected='';focus='';camera=null;group=Math.max(0,Number(get(build(),'mainSocketGroup')||1)-1);tab='sheet';render();
+    orig=parsed;xml=orig.xml;doc=codec.parse(xml);originName=name;undo=[];redo=[];draft=null;selected='';focus='';camera=null;group=Math.max(0,Number(get(build(),'mainSocketGroup')||1)-1);tab='sheet';window.dispatchEvent(new CustomEvent('p2f-build-loaded',{detail:window.P2FBuildModel.fromPob(doc)}));render();
     status(index?'导入成功 · 数值来自文件内的 PlayerStat；不含实时模拟。':'未载入离线索引，仍可查看原始数据。',!index);
   }catch(e){status(e.message,true)}
 }
