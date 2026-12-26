@@ -25,9 +25,9 @@ Windows 可将 `python3` 换成 `python`，或双击 `start.bat`。已有干净�
 
 ## 开发基线
 
-- **版本** `v0.3.1`（游戏数据 `1.0.1`）。支持中英文离线库、825 种灵体/野兽精魂图鉴、12 职业天赋规划、本地 BD 卡片（含武器大师三套主副手与骑士侍从）、截图校对、暗金多级浮窗、27 个升华图鉴与同目录单实例/更新回滚。版本变化见 `CHANGELOG.md`。
-- **模块**：`agent_demo.py`/`multi_agent.py`（内存查库、黑话归一化、上下文裁剪、4专家）；`mcp_server.py`（本地 stdio MCP Server）；`web_ui.py`/`web_ui.html`（`:8765`、天赋规划器、技能筛选、自定义服务商、更新弹窗）；`p2f_runtime.py`（单实例与更新恢复）；`shortcut.py`（桌面图标）；`updater.py`（热更新）；`scrape_poe2db_spectres.py`；`data_health.py`、`tests/`。
+- **版本** `v0.3.2`（游戏数据 `1.0.1`）。支持中英文离线库、825 种灵体/野兽精魂图鉴、12 职业天赋规划、本地 BD 卡片（含装备 T 阶/工艺来源双层浮窗、`.build`/XML 导入、原位编辑与 PoB2 导出、武器大师三套主副手与骑士侍从）、截图校对、暗金多级浮窗、27 个升华图鉴与同目录单实例/更新回滚。版本变化见 `CHANGELOG.md`。
+- **模块**：`agent_demo.py`/`multi_agent.py`（内存查库、黑话归一化、上下文裁剪、4专家）；`mcp_server.py`（本地 stdio MCP Server）；`web_ui.py`/`web_ui.html`（`:8765`、天赋规划器、技能筛选、自定义服务商、更新弹窗）；`build_diagnosis.py`/`build_affixes.py`/`equipment_panel.py`/`ninja_build_import.py`/`pob_card_*.py`/`pob_item_*.py`（BD 导入、装备详情与原位编辑导出）；`p2f_runtime.py`（单实例与更新恢复）；`shortcut.py`（桌面图标）；`updater.py`（热更新）；`scrape_poe2db_spectres.py`；`data_health.py`、`tests/`。
 - **规范**：Python 3.9+ 零三方依赖；前端禁 Emoji/`#000000`/`Inter`；严禁联想 PoE1。
-- **候选项** SSE 流式、`SKILL.md` 加载、工具缓存瘦身、PoB2 导入增强。
-- **最近自检记录** v0.3.1 本地测试 267 项通过，中英文数据自检均 0 error / 0 warn。
-- **验证**：`python3 data_health.py --quiet` · `python3 -m unittest discover -s tests -t .` · `python3 -u web_ui.py --no-browser`
+- **候选项** SSE 流式、`SKILL.md` 加载、工具缓存瘦身、可选 PoB2 本地实算与 AI 构筑草稿评估。
+- **最近自检记录** v0.3.2 本地 Python 测试 343 项、Node 浮窗测试 11 项全部通过，中英文数据自检均 0 error / 0 warn。
+- **验证**：`python3 data_health.py --quiet` · `python3 -m unittest discover -s tests -t .` · `node --test tests/affix_tip.test.cjs` · `python3 -u web_ui.py --no-browser`

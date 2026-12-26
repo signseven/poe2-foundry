@@ -22,16 +22,15 @@
 
 ---
 
-## v0.3.1 · Full Bilingual Spectres Spirit Atlas, BD Card Fixes & Update Recovery
+## v0.3.2 · Enhanced Equipment Tooltips, In-Place BD Card Editing & PoB2 Export
 
-[Download the all-in-one ZIP](https://github.com/11wonder/poe2-foundry/releases/download/v0.3.1/PoE2-Foundry-v0.3.1-all-in-one.zip) · [Release notes](https://github.com/11wonder/poe2-foundry/releases/tag/v0.3.1) · Game data 1.0.1
+[Download the all-in-one ZIP](https://github.com/11wonder/poe2-foundry/releases/download/v0.3.2/PoE2-Foundry-v0.3.2-all-in-one.zip) · [Release notes](https://github.com/11wonder/poe2-foundry/releases/tag/v0.3.2) · Game data 1.0.1
 
 Already installed? Open **Settings → Data & Updates → Check for Updates** and select **Update & Restart**. For a fresh install, extract the ZIP and run `start.bat` on Windows or `start.command` on macOS with Python 3.9+ installed.
 
-- **Full Bilingual Spectres & Tame Beasts Atlas** Expanded to **825** monsters (up from 270), including **787** Bind Spectre monsters with exact Spirit costs, 4-element resistances, spawn areas, attack time, monster skills, and multi-variant breakdowns (plus 270 Tame Beasts). Search and filter by Spirit ceiling, category, area, or skill in both the Web UI and AI/MCP tools.
-- **Local BD Cards & Companion Fixes** Added Weapon Master 3rd weapon set support, fixed Ascendancy portrait matching, and separated Knight Squire active/support gems and gear sets (with manual entry fallback).
-- **Single-Instance Reuse & Safe Update Recovery** Added `p2f_runtime.py` for per-directory single-instance reuse and automatic rollback on interrupted updates; updater verifies official bundle SHA-256, preflights bilingual databases, and confirms startup on the original port.
-- **Local BD Cards & AI Passive Planning (from v0.3.0)** Paste PoB2 export codes, pobb.in, or WeGame share links to inspect gear, skills, passives, and diagnostics; import trees into the interactive planner and let AI adjust allocations with 1-click undo.
+- **Enhanced Equipment Inspection & File Import (PR #14, #16)** Bilingual poe.ninja-style equipment tooltips with affix tiers, roll bars, hybrid modifiers, pinnable crafting-source popovers, exact-level item-granted skill details, and imported PoB2 attribute requirements. Import `.build`, `.xml`, and `.txt` files directly alongside paste, with honest missing-stat indicators (`—`) and unmapped ID warnings.
+- **In-Place BD Card Editing & PoB2 Export (PR #15, #16)** Edit character level, swap gear from the offline atlas, adjust quality and modifier values, re-equip displaced items from **Spare items**, edit gem level/quality/enabled state, and apply Passive Tree Planner edits back to the card—while preserving Weapon Set III and Knight Squire gear. Includes 20-step undo/redo/restore persisted safely in `output/local_builds.json` with file locking and 409 conflict checks, plus 1-click PoB2 code copy and XML export.
+- **Full Bilingual Spectres & Tame Beasts Atlas (from v0.3.1)** 825 monsters (787 Bind Spectre with exact Spirit costs + 270 Tame Beasts), 4-element resistances, spawn areas, monster skills, and variant breakdowns, plus `p2f_runtime.py` single-instance reuse and safe update recovery.
 
 **Data sharing** Cards are stored locally. Importing links contacts the source website. Sending cards or plans to chat or letting the AI read your current tree shares the relevant build data with your configured model provider.
 
